@@ -12,3 +12,15 @@
 
 # [출력]
 # 각 테스트 케이스 마다 한 줄씩 문제의 정답을 출력하라.
+
+
+import sys
+sys.stdin = open("/Users/tjddbsj/Desktop/github/algorithm/algorithm/SWEA/D3/15941/1_input_sample.txt","r")  
+
+input = sys.stdin.readline
+
+TC = int(input())
+
+for case in range(1, TC + 1):
+	N = int(input())
+	print(f"#{case} {N * N}")
