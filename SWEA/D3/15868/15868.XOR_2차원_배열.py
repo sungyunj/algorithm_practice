@@ -16,13 +16,14 @@
 # (즉, 어떤 이진 수열 a1 , a2 , ···, an과   b1, b2, ···, bm에 대해 T=Fa,b  라면) ‘yes’를, 그렇지 않다면 ‘no’를 출력한다.
 
 import sys
+sys.stdin = open('/Users/tjddbsj/Desktop/github/algorithm/algorithm/SWEA/D3/15868/1_sample_input.txt', 'r')
 
 input = sys.stdin.readline
 
 test_case_count = int(input())
 answers = []
 
-for _ in range(test_case_count):
+for case_number in range(1, test_case_count + 1):
 	n, m = map(int, input().split())
 	grid = [input().strip() for _ in range(n)]
 
@@ -37,7 +38,7 @@ for _ in range(test_case_count):
 		if not possible:
 			break
 
-	answers.append("yes" if possible else "no")
+	answers.append(f"#{case_number} {'yes' if possible else 'no'}")
 
 print("\n".join(answers))
 
