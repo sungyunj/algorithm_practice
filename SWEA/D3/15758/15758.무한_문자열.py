@@ -13,3 +13,21 @@
 
 # [출력]
 # 각 테스트 케이스마다, f(S)=f(T)라면 ‘yes’를, f(S)≠f(T)라면 ‘no’를 출력한다.
+
+import sys
+import math
+sys.stdin = open('/Users/tjddbsj/Desktop/github/algorithm/algorithm/SWEA/D3/15758/1_sample_input.txt', 'r')
+
+input = sys.stdin.readline
+
+T = int(input())
+
+for tc in range(1, T + 1):
+    S, T = input().split()
+
+    L = math.lcm(len(S), len(T))
+    repeated_S = S * (L // len(S))
+    repeated_T = T * (L // len(T))
+
+    result = "yes" if repeated_S == repeated_T else "no"
+    print(f"#{tc} {result}")
