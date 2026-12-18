@@ -13,3 +13,23 @@
 
 # [출력]
 # 각 테스트 케이스마다, 주어진 체스판의 배치가 주어진 모든 조건을 만족한다면 ‘yes’를, 하나라도 만족하지 않는다면 ‘no’를 출력한다.
+
+import sys
+sys.stdin = open('/Users/tjddbsj/Desktop/github/algorithm/algorithm/SWEA/D3/15612/sample_input.txt', 'r') 
+
+input = sys.stdin.readline
+
+T = int(input())
+
+for tc in range(1, T + 1):
+	board = [input().strip() for _ in range(8)]
+
+	rook_count = sum(row.count("O") for row in board)
+	rows_valid = all(row.count("O") == 1 for row in board)
+	columns_valid = all(
+		sum(board[row][col] == "O" for row in range(8)) == 1
+		for col in range(8)
+	)
+
+	result = "yes" if rook_count == 8 and rows_valid and columns_valid else "no"
+	print(f"#{tc} {result}")
