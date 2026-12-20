@@ -17,3 +17,21 @@
 
 # [출력]
 # 각 테스트 케이스마다 순서에 맞게 적힌 알파벳 개수를 출력한다.
+
+import sys
+sys.stdin = open('/Users/tjddbsj/Desktop/github/algorithm/algorithm/SWEA/D3/15230/sample_input.txt', 'r')
+
+input = sys.stdin.readline
+
+T = int(input())
+
+for tc in range(1, T + 1):
+	word = input().strip()
+	count = 0
+
+	for index, character in enumerate(word):
+		if character != chr(ord("a") + index):
+			break
+		count += 1
+
+	print(f"#{tc} {count}")
