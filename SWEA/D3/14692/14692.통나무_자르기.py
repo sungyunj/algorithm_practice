@@ -14,3 +14,15 @@
 # [출력]
 # 각 테스트 케이스 마다 한 줄씩
 # - Alice가 이기면 “Alice”, 아니면 “Bob” 을 출력하라.
+
+import sys
+sys.stdin = open('/Users/tjddbsj/Desktop/github/algorithm/algorithm/SWEA/D3/14692/sample_input.txt', 'r')  
+
+input = sys.stdin.readline
+
+TC = int(input())
+
+for tc in range(1, TC + 1):
+    N = int(input())
+    result = "Alice" if N % 2 == 0 else "Bob"
+    print(f"#{tc} {result}")
